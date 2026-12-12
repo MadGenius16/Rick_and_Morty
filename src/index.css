@@ -57,6 +57,16 @@ body {
     var(--color-bg);
 }
 
+/* Reserve the scrollbar's space so hiding it below does not shift the page sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Keep the page still while a modal is open; react-modal adds this class to <body>. */
+.ReactModal__Body--open {
+  overflow: hidden;
+}
+
 h1,
 h2,
 p {
