@@ -10,6 +10,7 @@ import {
   selectIsLoading,
 } from '../../redux/selectors/charactersSelectors'
 import CharacterCard from '../CharacterCard/CharacterCard'
+import CharacterModal from '../CharacterModal/CharacterModal'
 import Loader from '../Loader/Loader'
 import ErrorMessage from '../ErrorMessage/ErrorMessage'
 import NoResults from '../NoResults/NoResults'
@@ -30,6 +31,7 @@ function CharacterList() {
   const [query, setQuery] = useState('')
   // Bumped on every submit and Retry so the effect re-runs even for the same query.
   const [attempt, setAttempt] = useState(0)
+  const [selectedCharacter, setSelectedCharacter] = useState(null)
 
   useEffect(() => {
     const request = dispatch(loadCharacters(query))
@@ -63,7 +65,7 @@ function CharacterList() {
       <ul className={styles.list}>
         {characters.map((character) => (
           <li key={character.id} className={styles.item}>
-            <CharacterCard character={character} />
+            <CharacterCard character={character} onSelect={setSelectedCharacter} />
           </li>
         ))}
       </ul>
@@ -74,6 +76,10 @@ function CharacterList() {
     <>
       <SearchBar onSearch={handleSearch} />
       {renderContent()}
+      <CharacterModal
+        character={selectedCharacter}
+        onClose={() => setSelectedCharacter(null)}
+      />
     </>
   )
 }
