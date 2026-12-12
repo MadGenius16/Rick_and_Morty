@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { fetchCharacters } from '../operations/charactersOperations'
+import { fetchCharacters, searchCharacters } from '../operations/charactersOperations'
 
 const initialState = {
   items: [],
@@ -8,29 +8,38 @@ const initialState = {
   error: null,
 }
 
+const handlePending = (state) => {
+  state.isLoading = true
+  state.error = null
+}
+
+const handleFulfilled = (state, action) => {
+  state.isLoading = false
+  state.items = action.payload
+}
+
+const handleRejected = (state, action) => {
+  // A cancelled request is replaced by a newer one, so it is not an error.
+  if (action.meta.aborted) {
+    return
+  }
+  state.isLoading = false
+  state.items = []
+  state.error = action.payload ?? action.error.message
+}
+
 const charactersSlice = createSlice({
   name: 'characters',
   initialState,
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(fetchCharacters.pending, (state) => {
-        state.isLoading = true
-        state.error = null
-      })
-      .addCase(fetchCharacters.fulfilled, (state, action) => {
-        state.isLoading = false
-        state.items = action.payload
-      })
-      .addCase(fetchCharacters.rejected, (state, action) => {
-        // A cancelled request is replaced by a newer one, so it is not an error.
-        if (action.meta.aborted) {
-          return
-        }
-        state.isLoading = false
-        state.items = []
-        state.error = action.payload ?? action.error.message
-      })
+      .addCase(fetchCharacters.pending, handlePending)
+      .addCase(fetchCharacters.fulfilled, handleFulfilled)
+      .addCase(fetchCharacters.rejected, handleRejected)
+      .addCase(searchCharacters.pending, handlePending)
+      .addCase(searchCharacters.fulfilled, handleFulfilled)
+      .addCase(searchCharacters.rejected, handleRejected)
   },
 })
 
