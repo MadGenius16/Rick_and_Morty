@@ -5,6 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rick and Morty Characters</title>
+    <script>
+      // Apply the saved theme before React renders to avoid a flash of the dark theme.
+      // Keep the key in sync with STORAGE_KEY in src/components/ThemeToggle/ThemeToggle.jsx.
+      try {
+        if (localStorage.getItem('rick-and-morty-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch {
+        // localStorage can be blocked; the default dark theme stays.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
