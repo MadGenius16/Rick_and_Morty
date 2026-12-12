@@ -6,7 +6,7 @@
   background-color: var(--color-card);
   border: 2px solid transparent;
   border-radius: var(--radius);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-card);
   transition:
     border-color 0.2s ease,
     transform 0.2s ease,
@@ -16,7 +16,7 @@
 .card:hover {
   border-color: var(--color-accent);
   transform: translateY(-4px);
-  box-shadow: 0 10px 28px rgba(151, 206, 76, 0.25);
+  box-shadow: var(--shadow-card-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

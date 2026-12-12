@@ -1,0 +1,39 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background-color: var(--color-card);
+  /* Thin portal-green ring, like the loader. */
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--glow-accent);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  box-shadow:
+    0 0 16px var(--glow-accent),
+    inset 0 0 8px var(--glow-accent);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.icon {
+  display: block;
+}
+
+.sun {
+  color: var(--color-accent);
+}
+
+.moon {
+  color: var(--color-secondary);
+}
