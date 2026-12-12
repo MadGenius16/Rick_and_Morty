@@ -1,5 +1,9 @@
 # Notes
 
+## Deploy
+
+GitHub Pages: https://madgenius16.github.io/Rick_and_Morty/
+
 ## Feature 1
 
 ### Prompt
